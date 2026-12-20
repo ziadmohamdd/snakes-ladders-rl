@@ -273,7 +273,7 @@ const raceBtns = p => { race.phase = p; $("#roll").hidden = p === "decide" || p 
 const raceInfo = () => { $("#youSq").textContent = race.me; $("#aiSq").textContent = race.ai; $("#tally").textContent = race.you + race.them ? `This session: you ${race.you}, AI ${race.them}.` : "Keyboard: R to roll, M to move, S to stay."; };
 async function raceNew() {
   const j = ++job; Object.assign(race, { me: 1, ai: 1, roll: 0 }); drawBoard(mk("Board 50")); token("ai", 1); token("you", 1); $("#playLog").innerHTML = ""; $("#raceDie").innerHTML = pips(0); raceInfo();
-  if (Math.random() < .5) { $("#raceMsg").textContent = "The AI starts."; raceBtns("wait"); await wait(700); if (j === job) await aiTurn(j); } else { $("#raceMsg").textContent = "You start. Roll the dice."; say("Your turn"); raceBtns("roll"); }
+  if (Math.random() < .5) { say("The AI starts"); $("#raceMsg").textContent = "The AI starts."; raceBtns("wait"); await wait(700); if (j === job) await aiTurn(j); } else { $("#raceMsg").textContent = "You start. Roll the dice."; say("Your turn"); raceBtns("roll"); }
 }
 function raceEnd(won) { race[won ? "you" : "them"]++; raceInfo(); raceBtns("over"); say(won ? "You win! You reached square 50 first." : "The AI wins this race."); $("#raceMsg").textContent = won ? "You win!" : "The AI wins."; }
 function raceRoll() {
