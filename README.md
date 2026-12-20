@@ -111,6 +111,7 @@ An interactive map of the code, made with [Floorplan](https://github.com/haydens
 
 ```
 snakes_ladders_rl.ipynb   the whole study: environment, agents, experiments, figures, discussion
+demo.py                   live terminal demo (see below)
 results/                  cached training logs (*.pkl) and summary tables (*.csv)
 models/                   trained DQN / PPO / A2C models (*.zip, 3 seeds) for the three benchmark boards and random dice
 figures/                  figures used in this README
@@ -137,6 +138,22 @@ To execute the notebook headlessly:
 ```bash
 jupyter nbconvert --to notebook --execute snakes_ladders_rl.ipynb --inplace --ExecutePreprocessor.timeout=-1
 ```
+
+## Live demo
+
+Watch an agent learn in the terminal. With the environment above activated, each command finishes in seconds:
+
+```bash
+python demo.py                        # random play, then live Q-Learning training, then the learned route
+python demo.py --seed 123             # the same on a brand-new random board (use any number)
+python demo.py compare                # all five algorithms against the exact optimum
+python demo.py dice                   # random dice: saved DQN, PPO and A2C models against the exact optimum
+python demo.py --size 100 --seed 37   # reward hacking: the agent farms ladders and never finishes
+```
+
+`--size` accepts 30, 50 (default) or 100. Q-Learning and SARSA train live; DQN, PPO and A2C are loaded from `models/`.
+On a new random board, Q-Learning usually finds the optimal policy but not always, and the demo reports which case it
+is. The environment and the tabular agents are loaded from the notebook, so the demo runs the same code as the study.
 
 ## Reproducibility
 
