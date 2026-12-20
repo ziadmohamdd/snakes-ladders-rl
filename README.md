@@ -11,6 +11,9 @@ a two-player race and boards that change every game. Every learned policy is mea
 Everything (environment, agents, experiments, figures and discussion) lives in one reproducible notebook:
 [`snakes_ladders_rl.ipynb`](snakes_ladders_rl.ipynb).
 
+**[Play it online →](https://ziadmohamdd.github.io/snakes-ladders-rl/play/)** Race the trained DQN agent, watch all five algorithms play,
+or train a new agent in your browser. Nothing to install.
+
 **[Explore the interactive codebase map →](https://ziadmohamdd.github.io/snakes-ladders-rl/map/)** · [Architecture map section](#architecture-map)
 
 [![Interactive codebase map of the Snakes & Ladders RL study](docs/images/codebase_map.png)](https://ziadmohamdd.github.io/snakes-ladders-rl/map/)
